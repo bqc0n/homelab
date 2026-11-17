@@ -24,7 +24,8 @@ metadata:
   name: mc-vanilla-2-data
   namespace: minecraft
 spec:
-  storageClassName: nfs-ceph
+  storageClassName: cephfs-static
+  volumeName: cephfs-minecraft-mc-vanilla-2-data
   accessModes:
     - ReadWriteOnce
   resources:

@@ -17,7 +17,7 @@ spec:
     shared_preload_libraries:
       - "vectors.so"
   storage:
-    storageClass: nfs-ceph
+    storageClass: cephfs-static
     size: 10Gi
   plugins:
     - name: barman-cloud.cloudnative-pg.io

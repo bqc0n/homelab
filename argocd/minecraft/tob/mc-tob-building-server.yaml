@@ -24,7 +24,8 @@ metadata:
   name: mc-tob-data-building
   namespace: minecraft
 spec:
-  storageClassName: nfs-ceph
+  storageClassName: cephfs-static
+  volumeName: cephfs-minecraft-mc-tob-data-building
   accessModes:
     - ReadWriteOnce
   resources:

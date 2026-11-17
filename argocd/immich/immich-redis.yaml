@@ -5,7 +5,8 @@ metadata:
   name: immich-redis-data
   namespace: immich
 spec:
-  storageClassName: nfs-ceph
+  storageClassName: cephfs-static
+  volumeName: cephfs-immich-immich-redis-data
   accessModes:
     - ReadWriteOnce
   resources:

@@ -5,7 +5,8 @@ metadata:
   name: redmine-files
   namespace: web-apps
 spec:
-  storageClassName: nfs-ceph
+  storageClassName: cephfs-static
+  volumeName: cephfs-web-apps-redmine-files
   accessModes:
     - ReadWriteOnce
   resources:

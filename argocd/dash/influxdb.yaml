@@ -6,7 +6,8 @@ metadata:
   name: influxdb-data
   namespace: dash
 spec:
-  storageClassName: nfs-ceph
+  storageClassName: cephfs-static
+  volumeName: cephfs-dash-influxdb-data
   accessModes:
     - ReadWriteMany
   resources:

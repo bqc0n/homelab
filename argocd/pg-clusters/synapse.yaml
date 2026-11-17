@@ -12,7 +12,7 @@ spec:
       secret:
         name: synapse-db-creds
   storage:
-    storageClass: nfs-ceph
+    storageClass: cephfs-static
     size: 10Gi
   plugins:
     - name: barman-cloud.cloudnative-pg.io

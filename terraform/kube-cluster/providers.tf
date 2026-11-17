@@ -21,8 +21,19 @@ terraform {
   }
 }
 
+variable "kubeconfig_path" {
+  type    = string
+  default = "~/.kube/config"
+}
+
+variable "kube_context" {
+  type    = string
+  default = null
+}
+
 provider "helm" {
   kubernetes = {
-    config_path = "~/.kube/config"
+    config_path    = var.kubeconfig_path
+    config_context = var.kube_context
   }
 }

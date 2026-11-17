@@ -18,6 +18,20 @@ spec:
       port: 27141
       targetPort: 25565
 ---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: atm9-data-atm9-0
+  namespace: minecraft
+spec:
+  storageClassName: cephfs-static
+  volumeName: cephfs-minecraft-atm9-data-atm9-0
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 20Gi
+---
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
@@ -53,16 +67,11 @@ spec:
                 name: atm9-config
             - secretRef:
                 name: cf-api-key
+      volumes:
+        - name: atm9-data
+          persistentVolumeClaim:
+            claimName: atm9-data-atm9-0
   volumeClaimTemplates:
-    - metadata:
-        name: atm9-data
-      spec:
-        storageClassName: nfs-ceph
-        accessModes:
-          - ReadWriteOnce
-        resources:
-          requests:
-            storage: 20Gi
     - metadata:
         name: atm9-backup
         annotations:

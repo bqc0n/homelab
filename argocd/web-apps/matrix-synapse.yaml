@@ -40,7 +40,8 @@ metadata:
   name: synapse-data
   namespace: web-apps
 spec:
-  storageClassName: nfs-ceph
+  storageClassName: cephfs-static
+  volumeName: cephfs-web-apps-synapse-data
   accessModes:
     - ReadWriteOnce
   resources:

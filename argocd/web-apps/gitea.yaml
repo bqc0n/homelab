@@ -79,7 +79,8 @@ metadata:
   name: gitea-data
   namespace: web-apps
 spec:
-  storageClassName: nfs-ceph
+  storageClassName: cephfs-static
+  volumeName: cephfs-web-apps-gitea-data
   accessModes:
     - ReadWriteOnce
   resources:

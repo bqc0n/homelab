@@ -5,9 +5,10 @@ metadata:
   name: pvc-misskey-files
   namespace: web-apps
 spec:
-  storageClassName: nfs-ceph
+  storageClassName: cephfs-static
+  volumeName: cephfs-web-apps-pvc-misskey-files
   accessModes:
-    - ReadWriteOnce
+    - ReadWriteMany
   resources:
     requests:
       storage: 10Gi

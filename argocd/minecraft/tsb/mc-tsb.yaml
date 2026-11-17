@@ -23,7 +23,8 @@ metadata:
   name: mc-tsb-data2
   namespace: minecraft
 spec:
-  storageClassName: nfs-ceph
+  storageClassName: cephfs-static
+  volumeName: cephfs-minecraft-mc-tsb-data2
   accessModes:
     - ReadWriteOnce
   resources:

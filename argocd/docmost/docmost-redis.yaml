@@ -34,7 +34,8 @@ metadata:
   name: redis-data
   namespace: docmost
 spec:
-  storageClassName: nfs-ceph
+  storageClassName: cephfs-static
+  volumeName: cephfs-docmost-redis-data
   accessModes:
     - ReadWriteOnce
   resources:

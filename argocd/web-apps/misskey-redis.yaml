@@ -5,7 +5,8 @@ metadata:
   name: pvc-misskey-redis
   namespace: web-apps
 spec:
-  storageClassName: nfs-ceph
+  storageClassName: cephfs-static
+  volumeName: cephfs-web-apps-pvc-misskey-redis
   accessModes:
     - ReadWriteOnce
   resources:

@@ -81,7 +81,8 @@ metadata:
   annotations:
     k8up.io/backup: "false"
 spec:
-  storageClassName: nfs-ceph
+  storageClassName: cephfs-static
+  volumeName: cephfs-docmost-postgres-data
   accessModes:
     - ReadWriteOnce
   resources:

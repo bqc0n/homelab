@@ -55,7 +55,8 @@ metadata:
   name: docmost-data
   namespace: docmost
 spec:
-  storageClassName: nfs-ceph
+  storageClassName: cephfs-static
+  volumeName: cephfs-docmost-docmost-data
   accessModes:
       - ReadWriteOnce
   resources:

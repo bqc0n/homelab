@@ -57,7 +57,8 @@ metadata:
   name: wallos-db
   namespace: web-apps
 spec:
-  storageClassName: nfs-ceph
+  storageClassName: cephfs-static
+  volumeName: cephfs-web-apps-wallos-db
   accessModes:
     - ReadWriteOnce
   resources:
@@ -70,7 +71,8 @@ metadata:
   name: wallos-files
   namespace: web-apps
 spec:
-  storageClassName: nfs-ceph
+  storageClassName: cephfs-static
+  volumeName: cephfs-web-apps-wallos-files
   accessModes:
     - ReadWriteOnce
   resources:
