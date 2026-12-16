@@ -6,7 +6,7 @@ metadata:
 spec:
   instances: 1
   primaryUpdateStrategy: unsupervised
-  imageName: ghcr.io/tensorchord/cloudnative-pgvecto.rs:16.5-v0.3.0
+  imageName: ghcr.io/tensorchord/cloudnative-vectorchord:16-0.4.2
   bootstrap:
     recovery:
       source: origin
@@ -15,7 +15,7 @@ spec:
     name: immich
   postgresql:
     shared_preload_libraries:
-      - "vectors.so"
+      - "vchord.so"
   storage:
     storageClass: cephfs-static
     size: 10Gi
