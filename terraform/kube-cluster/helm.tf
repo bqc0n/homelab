@@ -10,7 +10,7 @@ resource "helm_release" "victoria-metrics-k8s-stack" {
   chart     = "oci://ghcr.io/victoriametrics/helm-charts/victoria-metrics-k8s-stack"
   name      = "vmks"
   namespace = "dash"
-  version   = "0.60.1"
+  version   = "0.100.2"
   values    = [file("vm_k8s_stack_values.yaml")]
 
   depends_on = [helm_release.victoria-metrics-operator]
