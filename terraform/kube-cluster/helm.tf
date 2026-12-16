@@ -2,7 +2,7 @@ resource "helm_release" "victoria-metrics-operator" {
   chart     = "oci://ghcr.io/victoriametrics/helm-charts/victoria-metrics-operator"
   name      = "vmo"
   namespace = "dash"
-  version   = "0.53.0"
+  version   = "0.69.0"
   values    = [file("vmo_values.yaml")]
 }
 
