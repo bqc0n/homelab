@@ -2,6 +2,7 @@ apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
   name: common-apps
+  namespace: argocd
 spec:
   destination:
     namespace: default

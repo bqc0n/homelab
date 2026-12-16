@@ -73,9 +73,8 @@ spec:
             claimName: atm9-data-atm9-0
   volumeClaimTemplates:
     - metadata:
+        # Keep k8up.io/backup=false on the generated PVC (immutable template).
         name: atm9-backup
-        annotations:
-          k8up.io/backup: "false"
       spec:
         storageClassName: nfs-hdd-1
         accessModes:

@@ -38,6 +38,8 @@ metadata:
   name: influxdb-deployment
   namespace: dash
 spec:
+  strategy:
+    type: Recreate
   replicas: 1
   selector:
     matchLabels:

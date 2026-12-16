@@ -19,6 +19,8 @@ metadata:
   name: wallos
   namespace: web-apps
 spec:
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: wallos

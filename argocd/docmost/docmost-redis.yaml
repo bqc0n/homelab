@@ -5,6 +5,8 @@ metadata:
   name: redis
   namespace: docmost
 spec:
+  strategy:
+    type: Recreate
   replicas: 1
   selector:
     matchLabels:

@@ -31,6 +31,8 @@ metadata:
   name: redis
   namespace: web-apps
 spec:
+  strategy:
+    type: Recreate
   replicas: 1
   selector:
     matchLabels:
