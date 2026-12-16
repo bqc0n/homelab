@@ -92,15 +92,16 @@ TLDR: `sudo chown -R root:root /opt/cni/bin` for all nodes.
 Sealed SecretsそのものはArgoCDでDeployする。
 https://argo-cd.readthedocs.io/en/stable/ をみながらArgoCDをDeployする。
 k8upのCRDも適用する(Helm Chartに含まれていないため)。
+以下は新規導入用。既存クラスタの更新ではConfigMap/Secretを保全し、各リリースの移行手順に従う。
 
 ```shell
 k label node --all rack=rack0
 k apply -f argocd/kube-system/node-local-dns.yaml
 k create namespace argocd
-k apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+k apply --server-side --force-conflicts -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.5.7/manifests/install.yaml
 k apply -f https://github.com/k8up-io/k8up/releases/download/k8up-4.8.3/k8up-crd.yaml --server-side
 # cert-manager
-k apply -f https://github.com/cert-manager/cert-manager/releases/download/v1.18.2/cert-manager.yaml
+k apply --server-side --force-conflicts -f https://github.com/cert-manager/cert-manager/releases/download/v1.21.3/cert-manager.yaml
 ```
 
 To prevent cilium resources from being detected by argoCD, edit the argocd configmap:

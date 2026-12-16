@@ -5,16 +5,19 @@
 # https://github.com/kubernetes-sigs/kubespray/tree/master/roles/helm-apps
 # ^^^ kubespray で helm chart を install する方法 ^^^
 
-# Pin cluster components; keep the container runtime unchanged for this upgrade.
+# Pin independently managed cluster components.
 kube_version: "1.36.6"
-containerd_version: "2.1.4"
-etcd_version: "3.5.35"
+containerd_version: "2.3.7"
+runc_version: "1.5.2"
+etcd_version: "3.6.16"
 
 # Official release checksums for the current linux/amd64 nodes.
+containerd_archive_checksum: "sha256:09a1b669ac6d21e7e24c3c33a9805b48987ba5845e8d88f039c47013a0c0025c"
+runc_binary_checksum: "sha256:599f6f94ff8c5057241eff0d54c3c74f95c34935b6457b33fe545defc61e9488"
 kubeadm_binary_checksum: "sha256:7f33560df02c98e6e6edba88fce2eb9a94bd7411b29bea0efc0712d68db1fc7b"
 kubelet_binary_checksum: "sha256:cf8baae869b810d84338f8c7111e2bb32733e992c0c08107cf6692120f5e229f"
 kubectl_binary_checksum: "sha256:29818b6729dc9262b692307470d0558d027725e738be5dd47c760261868a2634"
-etcd_binary_checksum: "sha256:ca9f94cdc80be66923ef571d82b128819d0f5f3aa9f01522bafd991618ee29d1"
+etcd_binary_checksum: "sha256:c8c0d96d8292ef085deabbf735e9561d3d396768e4d606df005aa25964f21911"
 
 ipv4_stack: true
 ipv6_stack: true
