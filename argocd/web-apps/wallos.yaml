@@ -31,7 +31,7 @@ spec:
     spec:
       containers:
         - name: wallos
-          image: bellamy/wallos:5.13.1
+          image: bellamy/wallos:6.2.0
           volumeMounts:
             - mountPath: /var/www/html/db
               name: wallos-db
