@@ -1,5 +1,10 @@
 locals {
-  anywhere_cidrs = toset(["0.0.0.0/0", "::/0"])
+  anywhere_cidrs   = toset(["0.0.0.0/0", "::/0"])
+  home_ipv6_prefix = trimspace(data.sops_file.secrets.data["home_subnet"])
+  home_ssh_cidrs = {
+    ipv4 = "${data.sops_file.secrets.data["home_public_ip"]}/32"
+    ipv6 = "${local.home_ipv6_prefix}::/56"
+  }
 }
 
 # Allow HTTP (80) and HTTPS (443) Ports
@@ -65,20 +70,31 @@ resource "oci_core_network_security_group" "inbound_ssh" {
   display_name = "Allow SSH 2222"
 }
 resource "oci_core_network_security_group_security_rule" "inbound_ssh_tcp" {
-  for_each = local.anywhere_cidrs
+  for_each = toset(["ipv4", "ipv6"])
 
   direction                 = "INGRESS"
   network_security_group_id = oci_core_network_security_group.inbound_ssh.id
   protocol                  = "6" # TCP
-  stateless = true
+  stateless                 = true
 
-  source = each.value
+  source      = local.home_ssh_cidrs[each.key]
+  source_type = "CIDR_BLOCK"
   tcp_options {
     destination_port_range {
       max = 2222
       min = 2222
     }
   }
+}
+
+moved {
+  from = oci_core_network_security_group_security_rule.inbound_ssh_tcp["0.0.0.0/0"]
+  to   = oci_core_network_security_group_security_rule.inbound_ssh_tcp["ipv4"]
+}
+
+moved {
+  from = oci_core_network_security_group_security_rule.inbound_ssh_tcp["::/0"]
+  to   = oci_core_network_security_group_security_rule.inbound_ssh_tcp["ipv6"]
 }
 
 # Tailscale
