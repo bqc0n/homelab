@@ -9,11 +9,11 @@ spec:
     - labels:
         job: storj
       targets:
-        - 192.168.1.33:9651
+        - 10.100.0.10:9651
     - labels:
         job: storj2
       targets:
-        - 192.168.1.33:9652
+        - 10.100.0.10:9652
 ---
 apiVersion: operator.victoriametrics.com/v1beta1
 kind: VMScrapeConfig
@@ -29,11 +29,11 @@ spec:
     - labels:
         job: snmp
     - targets:
-        - 192.168.1.5
+        - 10.10.0.1
   relabelConfigs:
     - source_labels: [__address__]
       target_label: __param_target
     - source_labels: [__param_target]
       target_label: instance
     - target_label: __address__
-      replacement: 192.168.1.36:9116
+      replacement: 10.10.0.36:9116

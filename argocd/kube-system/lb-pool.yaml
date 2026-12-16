@@ -19,4 +19,28 @@ spec:
   serviceSelector:
     matchExpressions:
       - {key: somekey, operator: NotIn, values: ['never-used-value']}
+---
+apiVersion: "cilium.io/v2"
+kind: CiliumLoadBalancerIPPool
+metadata:
+  name: "lb-pool-internal"
+  namespace: kube-system
+spec:
+  blocks:
+    - cidr: "10.10.100.0/24"
+  serviceSelector:
+    matchLabels:
+      lb-zone: internal
+---
+apiVersion: "cilium.io/v2"
+kind: CiliumLoadBalancerIPPool
+metadata:
+  name: "lb-pool-public"
+  namespace: kube-system
+spec:
+  blocks:
+    - cidr: "10.100.100.0/24"
+  serviceSelector:
+    matchLabels:
+      lb-zone: public
 

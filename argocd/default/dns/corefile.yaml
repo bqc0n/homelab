@@ -33,7 +33,7 @@ data:
     $ORIGIN bqc0n.internal.
     $TTL 3600
     @ IN SOA ns1.internal. postmaster.bqc0n.internal. (
-      2025041601 ; serial
+      2026120601 ; serial
       7200       ; refresh
       3600       ; retry
       604800     ; expire
@@ -43,10 +43,10 @@ data:
     IN NS ns1.internal.
     ;
     immich IN A 10.1.0.100
-    router IN A 192.168.1.5
-    pve0 IN A 192.168.1.10
-    pve1 IN A 192.168.1.11
-    pve2 IN A 192.168.1.12
+    router IN A 10.0.0.1
+    pve0 IN A 10.0.0.11
+    pve1 IN A 10.0.0.12
+    pve2 IN A 10.0.0.13
     s3-hdd IN CNAME minio.bqc0n.internal.
-    minio IN A 192.168.1.32
+    minio IN A 10.10.0.32
     minio IN AAAA fd76:913d:9525::33

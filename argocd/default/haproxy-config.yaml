@@ -16,6 +16,6 @@ data:
       bind *:7480
       default_backend ceph_rgw_backend
     backend ceph_rgw_backend
-      server pve01 192.168.1.10:7480 check 
-      server pve02 192.168.1.11:7480 check 
-      server pve03 192.168.1.12:7480 check 
+      server pve01 10.11.0.11:7480 check
+      server pve02 10.11.0.12:7480 check
+      server pve03 10.11.0.13:7480 check

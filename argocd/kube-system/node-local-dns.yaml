@@ -76,7 +76,7 @@ data:
         reload
         loop
         bind 0.0.0.0
-        forward . 192.168.1.53
+        forward . 10.10.0.53
         prometheus :9253
         }
 ---
