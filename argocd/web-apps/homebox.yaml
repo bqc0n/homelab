@@ -20,6 +20,8 @@ metadata:
   labels:
       app: homebox
 spec:
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: homebox
@@ -36,6 +38,12 @@ spec:
           volumeMounts:
             - mountPath: /data
               name: homebox-data
+          env:
+            - name: HBOX_AUTH_API_KEY_PEPPER
+              valueFrom:
+                secretKeyRef:
+                  name: homebox-auth
+                  key: HBOX_AUTH_API_KEY_PEPPER
       volumes:
         - name: homebox-data
           persistentVolumeClaim:
@@ -55,3 +63,15 @@ spec:
     requests:
       storage: 10Gi
 ---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: homebox-auth
+  namespace: web-apps
+spec:
+  encryptedData:
+    HBOX_AUTH_API_KEY_PEPPER: AgDOA96YSFncv0Po/pMlrY0cZofq0nR+oJV8Cm1DeyaRMCqi3m1FHoJxxrjF27Aoayz8buhM88d+6ZaGYzHep0IkzYS3J7Y6gXoWEwJLyam7h5gDkm2FQpHFC0s64Fyvts5q6ee0+e8pPBb0sz+MlyPKLpsK5WIiaqDILjwKKJ+fKCpN21O/rNSXLb4xNHiDi2Dm6suVdM92tE/NuZDrQQzeAjNUOliK8R1dCeIgnSocaKddWtqx26M2cZMhRIjzyymaKR0U4Kq0M/tZPEjy4ZMugpjHuedGJ35xHZ1mJwDbq5BU19E4dplwe53UsD/dx23QQRJV18irS8SE6tA4ya3LGdvyE+j0O60ladEo7EljCi317npKGTE1b/3qBCESQ+j4TFjn1dFq0ucYFvVLsffd1eVpizolsQcOr1/RcBKBy1ty2xc+aTnPuUkHqMxxXaWkgBqyk8nUqKWJ9VOkz7Y2ZjtmOABLTmz2nSbsRtNL+WQ0nE300/XjFYNT2fWepKR9oqqkM8szRF4UuzwOUxwWqMLDjpu2lWIsTOJCy1LqaMETQ2ZZsEGFag3XN5JEVbUwjB/t0zUEYlnAMmamQdSocNbClFcqyJBX6u+klZJ7KorIv6Pfn+ixABSiZxgGop1rNcE61yE5QumE0nd65Y2TiWF2bHzjSSxRq3x9MOT1D0kHSZDZ927X0tZ7aVy1pYGRVLB2YmJUkZVkqiEExrPPdLMz/6SAisALCETlHULPb2911pDvC8RMXt/A9gij1j6KWKd0pJQUXPN506vQ/nRC
+  template:
+    metadata:
+      name: homebox-auth
+      namespace: web-apps
