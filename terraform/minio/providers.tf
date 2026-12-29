@@ -18,7 +18,7 @@ terraform {
     }
     minio = {
       source = "aminueza/minio"
-      version = "3.49.1"
+      version = "3.50.0"
     }
   }
 }
