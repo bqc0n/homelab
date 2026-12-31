@@ -11,12 +11,6 @@ spec:
       owner: misskey
       secret:
         name: misskey-db-creds
-      import:
-        databases:
-          - misskey
-        source:
-          externalCluster: origin
-        type: microservice
   storage:
     storageClass: cephfs-static
     size: 10Gi
@@ -25,23 +19,6 @@ spec:
       isWALArchiver: true
       parameters:
         barmanObjectName: minio-daily
-  externalClusters:
-    - name: origin
-      connectionParameters:
-        host: db-svc.web-apps.svc.cluster.local.
-        user: misskey
-        dbname: misskey
-      password:
-        key: password
-        name: misskey-old-postgres-secret
----
-apiVersion: v1
-kind: Secret
-metadata:
-  name: misskey-old-postgres-secret
-  namespace: pg-clusters
-stringData:
-  password: "test"
 ---
 apiVersion: bitnami.com/v1alpha1
 kind: SealedSecret
